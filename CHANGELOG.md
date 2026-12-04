@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- `opentelemetry-api >= 1.45.2` (GHSA-mf5v-w3w3-f6cg, quadratic-time
+  traceparent parsing) in `pyproject.toml`, `requirements/ci.in` and
+  `requirements/docker.in`, so 1.45.1 can no longer resolve.
+- `soupsieve >= 4.0` (GHSA-mmhr-3c5m-f64f) in the poetry `docs` group
+  and `requirements/docs.in`; the docs lock moves to soupsieve 4.0.
+
+### Changed
+
+- `glama.json` follows the portfolio's MCP server shape: a title that
+  says what the server speaks, the tool count and transports in the
+  description, and only the `pip` install command (no container image
+  is published for this server).
+- The README's Glama badge shows the listing's score.
+
 ## [0.0.16] - 2026-10-27
 
 Python 3.11 floor and release-evidence release, in lockstep with
