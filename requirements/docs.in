@@ -9,6 +9,9 @@
 -r ci.in
 sphinx>=7,<10
 furo>=2024.1
-myst-parser[linkify]>=3,<5
+myst-parser[linkify]>=3,<6
 sphinx-autodoc-typehints>=2,<4
 sphinx-copybutton>=0.5,<1
+# Transitive via furo -> beautifulsoup4; soupsieve < 4.0 is affected by
+# GHSA-mmhr-3c5m-f64f.
+soupsieve>=4.0
