@@ -2,7 +2,7 @@
 name = "pacs008-mcp"
 version = "0.0.16"
 description = "Model Context Protocol (MCP) server exposing the pacs008 ISO 20022 FI-to-FI Customer Credit Transfer library as agent tools."
-authors = ["Sebastien Rousseau <sebastian.rousseau@gmail.com>"]
+authors = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"]
 license = "Apache-2.0 OR MIT"
 readme = "README.md"
 repository = "https://github.com/sebastienrousseau/pacs008-mcp"
@@ -44,8 +44,9 @@ httpx2 = ">=2.12.0"
 httpcore2 = { version = ">=2.10.0", markers = "sys_platform != 'emscripten'" }
 pyjwt = { version = ">=2.15.0", extras = ["crypto"] }
 # mcp 2.x requires opentelemetry-api; < 1.45.1 parses tracestate
-# without a bound (GHSA-xcq7-p3pf-p88h).
-opentelemetry-api = ">=1.45.1"
+# without a bound (GHSA-xcq7-p3pf-p88h), and <= 1.45.1 parses
+# traceparent in quadratic time (GHSA-mf5v-w3w3-f6cg).
+opentelemetry-api = ">=1.45.2"
 # certifi < 2026.10.19 is affected by PYSEC-2026-4320.
 certifi = ">=2026.10.19"
 [tool.poetry.extras]
@@ -78,9 +79,13 @@ optional = true
 [tool.poetry.group.docs.dependencies]
 sphinx = ">=7,<10"
 furo = ">=2024.1"
-myst-parser = { version = ">=3,<5", extras = ["linkify"] }
+myst-parser = { version = ">=3,<6", extras = ["linkify"] }
 sphinx-autodoc-typehints = ">=2,<4"
 sphinx-copybutton = ">=0.5,<1"
+# Transitive via furo -> beautifulsoup4. soupsieve < 4.0 is affected by
+# GHSA-mmhr-3c5m-f64f (polynomial-time descendant combinator), so the docs
+# group cannot resolve an affected release.
+soupsieve = ">=4.0"
 
 [tool.poetry.urls]
 Documentation = "https://sebastienrousseau.github.io/pacs008-mcp/"
