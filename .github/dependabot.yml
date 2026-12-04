@@ -51,3 +51,9 @@ updates:
       - "dependencies"
       - "docker"
       - "automated"
+    ignore:
+      # python:3.15-slim cannot build the image yet: pacs008 0.0.16 caps
+      # pyarrow below 26, and pyarrow 25 ships no CPython 3.15 wheels.
+      # Drop this once the core allows pyarrow 26.
+      - dependency-name: "python"
+        versions: [">=3.15"]
