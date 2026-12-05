@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.17] - 2026-12-05
+
+Dependency and hygiene release. The runtime tools are unchanged; the
+advisory floors move up and the weekly Dependabot pip update runs again.
+
 ### Security
 
 - `opentelemetry-api >= 1.45.2` (GHSA-mf5v-w3w3-f6cg, quadratic-time
@@ -22,6 +27,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   description, and only the `pip` install command (no container image
   is published for this server).
 - The README's Glama badge shows the listing's score.
+- Build, CI and SBOM tooling in the hash-pinned `requirements/` trees:
+  poetry 2.5.2, cyclonedx-bom 9.0.1, virtualenv 21.15.14 (floor in
+  `build.in`), complexipy 9.0.0 (floor in `ci.in`), dulwich 1.2.22 and
+  filelock 4.3.2 (floors in `build.in`). Each lock is regenerated from
+  the existing one with only that pin moved, so the environment markers
+  stay in place.
 
 ### Fixed
 
@@ -424,7 +435,8 @@ entry was written at the time.
 - `glama.json`, `server.json` (MCP Registry metadata), and a `Dockerfile` for
   directory listing, registry publication, and container deployment.
 
-[Unreleased]: https://github.com/sebastienrousseau/pacs008-mcp/compare/v0.0.16...HEAD
+[Unreleased]: https://github.com/sebastienrousseau/pacs008-mcp/compare/v0.0.17...HEAD
+[0.0.17]: https://github.com/sebastienrousseau/pacs008-mcp/releases/tag/v0.0.17
 [0.0.16]: https://github.com/sebastienrousseau/pacs008-mcp/releases/tag/v0.0.16
 [0.0.15]: https://github.com/sebastienrousseau/pacs008-mcp/releases/tag/v0.0.15
 [0.0.14]: https://github.com/sebastienrousseau/pacs008-mcp/releases/tag/v0.0.14
