@@ -23,6 +23,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   is published for this server).
 - The README's Glama badge shows the listing's score.
 
+### Fixed
+
+- The poetry `docs` group resolves again. Every soupsieve release that
+  fixes GHSA-mmhr-3c5m-f64f needs Python >= 3.11.5, so the unmarked
+  `soupsieve >= 4.0` floor left nothing installable on 3.11.0 to 3.11.4
+  and `poetry lock` failed, which also failed every weekly Dependabot pip
+  update. `furo` (the only route to beautifulsoup4 and soupsieve) and the
+  soupsieve floor now carry `python = ">=3.11.5"`; the project's Python
+  floor is unchanged and no affected soupsieve can resolve.
+
 ## [0.0.16] - 2026-10-27
 
 Python 3.11 floor and release-evidence release, in lockstep with
