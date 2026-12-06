@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "pacs008-mcp"
-version = "0.0.16"
+version = "0.0.17"
 description = "Model Context Protocol (MCP) server exposing the pacs008 ISO 20022 FI-to-FI Customer Credit Transfer library as agent tools."
 authors = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"]
 license = "Apache-2.0 OR MIT"
@@ -78,14 +78,21 @@ optional = true
 
 [tool.poetry.group.docs.dependencies]
 sphinx = ">=7,<10"
-furo = ">=2024.1"
+# furo is the only route to beautifulsoup4 and soupsieve. Every soupsieve
+# release that fixes GHSA-mmhr-3c5m-f64f needs Python >= 3.11.5, so furo
+# and the soupsieve floor carry that marker: on 3.11.0 to 3.11.4 the docs
+# group leaves the theme out instead of resolving an affected soupsieve,
+# and the project's own 3.11 floor stays where docs/POLICIES.md puts it.
+# (An unmarked floor made `poetry lock`, and with it every Dependabot pip
+# update, fail on the 3.11.0 to 3.11.4 slice of that range.)
+furo = { version = ">=2024.1", python = ">=3.11.5" }
 myst-parser = { version = ">=3,<6", extras = ["linkify"] }
 sphinx-autodoc-typehints = ">=2,<4"
 sphinx-copybutton = ">=0.5,<1"
 # Transitive via furo -> beautifulsoup4. soupsieve < 4.0 is affected by
 # GHSA-mmhr-3c5m-f64f (polynomial-time descendant combinator), so the docs
 # group cannot resolve an affected release.
-soupsieve = ">=4.0"
+soupsieve = { version = ">=4.0", python = ">=3.11.5" }
 
 [tool.poetry.urls]
 Documentation = "https://sebastienrousseau.github.io/pacs008-mcp/"
