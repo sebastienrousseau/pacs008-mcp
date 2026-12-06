@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "pacs008-mcp"
-version = "0.0.17"
+version = "0.0.18"
 description = "Model Context Protocol (MCP) server exposing the pacs008 ISO 20022 FI-to-FI Customer Credit Transfer library as agent tools."
 authors = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"]
 license = "Apache-2.0 OR MIT"
@@ -106,7 +106,7 @@ build-backend = "poetry.core.masonry.api"
 [tool.black]
 # The vendored conformance test carries a digest of its own bytes,
 # so reformatting it would invalidate the check it exists to make.
-extend-exclude = "tests/test_suite_conformance\\.py"
+extend-exclude = "tests/test_suite_conformance.*\\.py"
 line-length = 79
 target-version = ['py311']
 
@@ -193,7 +193,7 @@ ignore = ["E501"]
 # copy (black excludes it above for the same reason) and keeps a tomli
 # fallback for the suite's 3.10 floor; with this repository on 3.11 that
 # branch is dead, and the fix belongs in the canonical copy, not here.
-"tests/test_suite_conformance.py" = ["UP036"]
+"tests/test_suite_conformance*.py" = ["UP036"]
 
 [tool.ruff.format]
 quote-style = "double"

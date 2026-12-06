@@ -39,7 +39,7 @@ and REST API, so every interface behaves identically.
 | **Entry point** | `pacs008_mcp.server:main` (console script: `pacs008-mcp`) | Launches the server over stdio, or over streamable HTTP / SSE with `--transport` (`_cli.py` + `_transports.py`, ADR 0001) |
 | **SDK shim** | `pacs008_mcp/_mcp_compat.py` | Builds the server on either supported major of the `mcp` SDK (2.x `MCPServer`, 1.x `FastMCP`) |
 | **Version** | `pacs008_mcp/__init__.py` | Single source of truth (`__version__`) |
-| **Tests** | `tests/test_mcp_server.py`, `tests/test_transports.py`, `tests/test_mcp_sdk_compat.py`, `tests/test_package_version.py`, `tests/test_py_typed_marker.py`, `tests/test_suite_conformance.py` | In-process regressions, the command line, the SDK shim, the version and packaging guards, and the shared suite conformance gate |
+| **Tests** | `tests/test_mcp_server.py`, `tests/test_transports.py`, `tests/test_mcp_sdk_compat.py`, `tests/test_package_version.py`, `tests/test_py_typed_marker.py`, `tests/test_suite_conformance.py`, `tests/test_suite_conformance_tooling.py` | In-process regressions, the command line, the SDK shim, the version and packaging guards, and the shared suite conformance gate |
 | **Examples** | `examples/mcp_tools.py` | Runnable in-process walkthrough of the tools |
 | **Benchmarks** | `benches/bench_tool_dispatch.py` | What an agent waits for per tool; `docs/benchmarks.md` explains the result |
 | **Release helpers** | `scripts/verify_versions.py`, `scripts/check_suite_consistency.py` | Assert every restatement of the version agrees; compare the published suite against PyPI |
