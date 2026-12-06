@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.18] - 2026-12-06
+
+### Changed
+
+- The shared suite conformance file is split by theme into
+  `tests/test_suite_conformance.py` (versioning, the coverage gate, the
+  Python floor) and `tests/test_suite_conformance_tooling.py` (shipped
+  files, toolchain, CI), each within the 500-line file ceiling and each
+  with its own canonical stamp. Every assertion is unchanged;
+  `_dev_spec` is split into helpers to bring it under the complexity
+  ceilings, and a new check fails if either file goes missing.
+- The copy also catches up with the canonical one: the release-workflow
+  check accepts a published GitHub release as well as a tag push.
+
 ## [0.0.17] - 2026-12-05
 
 Dependency and hygiene release. The runtime tools are unchanged; the
@@ -435,7 +449,8 @@ entry was written at the time.
 - `glama.json`, `server.json` (MCP Registry metadata), and a `Dockerfile` for
   directory listing, registry publication, and container deployment.
 
-[Unreleased]: https://github.com/sebastienrousseau/pacs008-mcp/compare/v0.0.17...HEAD
+[Unreleased]: https://github.com/sebastienrousseau/pacs008-mcp/compare/v0.0.18...HEAD
+[0.0.18]: https://github.com/sebastienrousseau/pacs008-mcp/releases/tag/v0.0.18
 [0.0.17]: https://github.com/sebastienrousseau/pacs008-mcp/releases/tag/v0.0.17
 [0.0.16]: https://github.com/sebastienrousseau/pacs008-mcp/releases/tag/v0.0.16
 [0.0.15]: https://github.com/sebastienrousseau/pacs008-mcp/releases/tag/v0.0.15

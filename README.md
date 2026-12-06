@@ -26,7 +26,7 @@ against the JSON Schema and against a rail's usage guidelines, generate
 validated XML, validate raw XML against the bundled XSD, and parse inbound
 messages, all from your favourite MCP client.
 
-> **Latest release: v0.0.17**: 16 MCP tools over stdio, streamable HTTP or
+> **Latest release: v0.0.18**: 16 MCP tools over stdio, streamable HTTP or
 > SSE, all backed by the `pacs008` library, for Python 3.11+. Dependency
 > hygiene: the `opentelemetry-api` and `soupsieve` advisory floors, and a
 > docs group that resolves again, so weekly Dependabot updates run.
