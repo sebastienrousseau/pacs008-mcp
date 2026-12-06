@@ -20,6 +20,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ceilings, and a new check fails if either file goes missing.
 - The copy also catches up with the canonical one: the release-workflow
   check accepts a published GitHub release as well as a tag push.
+- `tests/test_suite_conformance.py` and
+  `tests/test_suite_conformance_tooling.py` take the current canonical
+  copies from code-portfolio-compliance (`suite_conformance/`, rolled
+  out with `tools/suite_rollout.py`): their docstrings and the
+  self-check's failure message now say where to change them. No
+  assertion changes.
 
 ## [0.0.17] - 2026-12-05
 
