@@ -5,7 +5,37 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.0.19] - 2026-12-31
+
+### Added
+
+- A manual page, `pacs008-mcp(1)`. `make man` generates it from the
+  parser of the command line, with `scripts/gen_cli_docs.py`; what the
+  parser does not know (exit status, examples) is in
+  `scripts/man_pages.py`. A test compares the page with `--help`, in both
+  directions.
+- `GNUmakefile`: `make install` and `make uninstall` with `PREFIX` and
+  `DESTDIR` for the launcher and its page, as in pain001. `make man-check`,
+  run in CI, installs into an empty folder and fails when a program has
+  no page or `man` gives a warning.
+
+### Changed
+
+- With GNU make, `make install` is now the Unix install. For the Python
+  dependencies, use `make dev` or `poetry install`.
+- Dependency updates folded from Dependabot (#115, #117 to #119, #121 to
+  #127) into `requirements/`: httpx2 2.18.4 and opentelemetry-api 1.46.2
+  at runtime; hypothesis 6.179.0, mypy 2.5.0 and ruff 0.17.8 in the CI
+  tree; filelock 4.7.0, urllib3 2.8.1 and virtualenv 21.19.0 in the build
+  tree; myst-parser 5.2.1, soupsieve 4.1.6 and sphinx 9 in the docs tree;
+  and codeql-action 4.39.7 and upload-pages-artifact 5.0.1.
+- `_cli.build_parser` returns the parser that `_cli.serve` uses, as in
+  bankstatementparser-mcp, so that the manual page comes from it.
+
+### Security
+
+- `docutils >= 0.23.1` in the build tree: earlier releases have
+  GHSA-c3cf-rq9c-2hg9 and GHSA-v94f-35v7-v735.
 
 ## [0.0.18] - 2026-12-06
 

@@ -38,6 +38,12 @@ jobs:
       - name: Run tests
         run: pytest tests/ -v --tb=short
 
+      # Installs into an empty folder; fails when a program has no manual
+      # page there or man says anything about it.
+      - name: Manual pages
+        if: matrix.python-version == '3.12'
+        run: make man-check MAN_PYTHON=python
+
       # Not a timing gate -- wall-clock is not comparable between
       # runners. This proves the benchmark still runs against the
       # current API rather than rotting into a file that reads as

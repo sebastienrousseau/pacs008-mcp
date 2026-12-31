@@ -26,7 +26,7 @@ against the JSON Schema and against a rail's usage guidelines, generate
 validated XML, validate raw XML against the bundled XSD, and parse inbound
 messages, all from your favourite MCP client.
 
-> **Latest release: v0.0.18**: 16 MCP tools over stdio, streamable HTTP or
+> **Latest release: v0.0.19**: 16 MCP tools over stdio, streamable HTTP or
 > SSE, all backed by the `pacs008` library, for Python 3.11+. Dependency
 > hygiene: the `opentelemetry-api` and `soupsieve` advisory floors, and a
 > docs group that resolves again, so weekly Dependabot updates run.
@@ -81,6 +81,10 @@ automatically.
 ```sh
 python -m pip install pacs008-mcp
 ```
+
+From a checkout, `make man` builds the manual page, and
+`make PREFIX=$HOME/.local install` installs it with a launcher, so that
+`man pacs008-mcp` works without a network.
 
 > **Note:** while the core `pacs008` library is not yet on PyPI, install it from
 > source first:
